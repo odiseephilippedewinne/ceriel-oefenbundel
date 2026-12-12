@@ -15,12 +15,12 @@ Herlaad de spreadsheet. Je ziet nu het menu **Oefenbundel**:
 - *Gebruiker verwijderen*, *Overal afmelden*, *Gebruikers bekijken*.
 
 ## 3. Pagina
-1. De URL van de web-app staat al in `index.html` (`const API_URL`). Maak je een nieuwe implementatie met een andere URL, pas hem daar dan aan.
+1. Zet in `index.html` de URL tussen de aanhalingstekens van `const API_URL=""`.
 2. Zet `index.html` in een GitHub-repo en zet Pages aan (Settings → Pages → branch main, map /root).
 
 ## Oude resultaten overzetten
-Open de Claude-versie, ga naar Archief → 1ste middelbaar - examenperiode 1 → Rapport en klik op "Maak een code".
-Meld je in de online versie aan als ceriel, open dezelfde archiefperiode → Rapport, en plak de code bij "Resultaten van de vorige link overzetten".
+Open de Claude-versie, klik op het tandwiel rechtsboven, kies Wiskunde en "1ste middelbaar - examenperiode 1", en klik op "Maak een code".
+Meld je in de online versie aan als ceriel, klik op het tandwiel, kies hetzelfde vak en dezelfde periode, en plak de code bij "Resultaten van de vorige link overzetten".
 
 ## Wat waar staat
 - Blad `opslag <leerling>`: alle voortgang (in stukken van 40 000 tekens, niet aanpassen).

@@ -32,7 +32,7 @@ button{font:inherit;color:inherit}
 .top .owl{width:210px}
 @media(max-width:600px){.top .in{grid-template-columns:1fr 110px}.top .owl{width:110px}}
 </style>
-<header class="top"><div class="in"><div><h1>Ceriels oefenbundel</h1><div class="vakrow"><span class="vl">Vak:</span><div class="vakken" id="vakken" role="group" aria-label="Kies een vak"></div></div><nav id="nav" aria-label="Menu"><div class="navrow"><a href="#" data-r="">Toetsen en oefeningen</a><a href="#oefeningen" data-r="oefeningen">Reeds gemaakte oefeningen</a><a href="#kennis" data-r="kennis">Rapport</a></div><div class="navrow"><a href="#leerstof" data-r="leerstof">De te kennen leerstof</a><a href="#oplossingen" data-r="oplossingen" id="navSol">Oplossingen herhalingsbundels</a><a href="#archief" data-r="archief">Archief</a></div></nav></div><div class="owl" id="heroOwl"></div></div></header>
+<header class="top"><a href="#instellingen" class="gear" id="gearBtn" aria-label="Instellingen" title="Instellingen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.4 1.8 3 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.4-1.8-3 0-3.4a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg></a><div class="in"><div><h1>Ceriels oefenbundel</h1><div class="vakrow"><span class="vl">Vak:</span><div class="vakken" id="vakken" role="group" aria-label="Kies een vak"></div></div><nav id="nav" aria-label="Menu"><div class="navrow"><a href="#" data-r="">Toetsen en oefeningen</a><a href="#oefeningen" data-r="oefeningen">Reeds gemaakte oefeningen</a><a href="#kennis" data-r="kennis">Rapport</a></div><div class="navrow"><a href="#leerstof" data-r="leerstof">De te kennen leerstof</a><a href="#oplossingen" data-r="oplossingen" id="navSol">Oplossingen herhalingsbundels</a><a href="#archief" data-r="archief">Archief</a></div></nav></div><div class="owl" id="heroOwl"></div></div></header>
 
 <style>
 main{max-width:1080px;margin:auto;padding:24px max(4vw,14px) 120px}
@@ -189,7 +189,9 @@ a.tc{color:inherit;text-decoration:none}
 .sol .fix{background:color-mix(in srgb,var(--half) 16%,transparent);border-radius:8px;padding:6px 10px;margin:6px 0}
 .solintro{color:var(--soft);font-size:15.5px;margin-bottom:12px}
 .vakrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.vakrow .vl{font-weight:700;color:var(--soft)}
-.vakken{display:flex;flex-wrap:wrap;gap:6px}.vakken button{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:5px 14px;min-height:40px;font-weight:700;cursor:pointer}.vakken button.on{background:var(--blue);color:#fff}.vakken button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.vakken{display:flex;flex-wrap:wrap;gap:6px}
+.top{position:relative}.gear{position:absolute;top:12px;right:max(2vw,12px);width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;z-index:2}.gear:hover,.gear.on{background:var(--hl);color:#2a2200}.gear:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.setk h2{font-size:22px;margin:0 0 8px}.vakken button{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:5px 14px;min-height:40px;font-weight:700;cursor:pointer}.vakken button.on{background:var(--blue);color:#fff}.vakken button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .lvl{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--soft)}
 .hlpb{border:1.5px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card));color:var(--blue);border-radius:10px;padding:5px 12px;min-height:38px;font-weight:700;cursor:pointer;margin:0 0 6px 12px}
 .hlp{background:var(--paper);border:1.5px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:15.5px;line-height:1.5}
@@ -1377,9 +1379,9 @@ function buildWerk(){const M=mastery(),act=SECTIONS.map(x=>x.id).filter(k=>!OFF.
   return{id:'werkpunten',no:'Werkpuntentoets',title:'Jouw werkpunten',ch:'Vragen over: '+ks.map(k=>secName(k)+' (niveau '+oefLvl(k)+')').join(' · '),items}}
 
 /* ---------- navigatie ---------- */
-function setNav(r){$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r))}
+function setNav(r){$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));const g=$('#gearBtn');if(g){g.classList.toggle('on',r==='instellingen');if(r==='instellingen')g.setAttribute('aria-current','page');else g.removeAttribute('aria-current')}}
 function route(){if(needLogin())return showLogin();if(ONLINE)balk();const h=location.hash.replace('#','');const tt=$('#toast');if(tt)tt.classList.remove('on');CUR=null;LOCK=false;const lv=$('#live');if(lv)lv.hidden=true;
-  if(h==='kennis'){setNav('kennis');return kennis()}if(h==='oefeningen'){setNav('oefeningen');return oefeningen()}if(h==='leerstof'){setNav('leerstof');return leerstof()}if(h==='oplossingen'&&P.sol){setNav('oplossingen');return oplossingen()}if(h==='archief'){setNav('archief');return archief()}
+  if(h==='kennis'){setNav('kennis');return kennis()}if(h==='instellingen'){setNav('instellingen');return instellingen()}if(h==='oefeningen'){setNav('oefeningen');return oefeningen()}if(h==='leerstof'){setNav('leerstof');return leerstof()}if(h==='oplossingen'&&P.sol){setNav('oplossingen');return oplossingen()}if(h==='archief'){setNav('archief');return archief()}
   setNav('');let m=h.match(/^toets(\d+)(o?)$/);if(m&&TESTS[+m[1]-1]){const t=TESTS[+m[1]-1];return finLocked(t)?examLocked(t):openTest(buildTest(+m[1]-1,!!m[2]))}
   m=h.match(/^uitdaging-(\d+)$/);if(m&&HFD()[+m[1]]&&chalE(HFD()[+m[1]]).length)return openTest(buildChal(+m[1]));
   if(h==='werkpunten'&&SECTIONS.length)return openTest(buildWerk());m=h.match(/^oefen-(\w+)$/);if(m&&SEC_BY[m[1]])return openTest(buildSec(m[1]));
@@ -1537,7 +1539,7 @@ ${defs.map((r,k)=>`${k+1}. Vraag: ${plain(r.q.q)} | Definitie leerkracht: ${r.q.
   catch(e){COACH=localCoach();const b2=$('#coach');if(b2)b2.textContent=COACH}}
 
 /* ---------- rapport over alles ---------- */
-function kennis(){if(!SECTIONS.length){app.innerHTML=`<div class="tbar"><a class="btn" href="#">← Overzicht</a></div><h1 class="ttl">Rapport</h1><p class="empty">Er is nog geen leerstof en er zijn nog geen toetsen in deze periode. Je resultaten van de eerste examenperiode vind je in het <a href="#archief">archief</a>.</p>`+backupHtml();setupBackup();window.scrollTo(0,0);return}const M=mastery();const atts=allAtt().slice().sort((a,b)=>a.tijd<b.tijd?1:-1);let lastH='';
+function kennis(){if(!SECTIONS.length){app.innerHTML=`<div class="tbar"><a class="btn" href="#">← Overzicht</a></div><h1 class="ttl">Rapport</h1><p class="empty">Er is nog geen leerstof en er zijn nog geen toetsen in deze periode. Je resultaten van de eerste examenperiode vind je in het <a href="#archief">archief</a>.</p><p class="cnt" style="margin-top:18px">Resultaten overzetten, het niveau en alles wissen vind je via het tandwiel rechtsboven.</p>`;window.scrollTo(0,0);return}const M=mastery();const atts=allAtt().slice().sort((a,b)=>a.tijd<b.tijd?1:-1);let lastH='';
   const rows=SECTIONS.map(x=>{const m=M[x.id],off=OFF.has(x.id),st=off?['x','Geschrapt']:stat(m?m.f:null);const hd=x.h!==lastH?`<tr><th colspan="5" style="padding-top:16px;font-size:15px;color:var(--ink)">${esc(x.h)}</th></tr>`:'';lastH=x.h;
     return hd+`<tr${off?' class="off"':''}><td><b>${esc(secName(x.id))}</b><br><span class="cnt">${esc(x.ref)}</span></td><td><span class="pill ${st[0]}">${st[1]}</span></td><td class="r">${m&&!off?Math.round(m.f*100)+' %':'–'}</td><td class="r">${m?m.n:0}</td><td>${off?'':`<a class="btn sm" href="#oefen-${x.id}">Oefen</a>`}</td></tr>`}).join('');
   const weak=SECTIONS.map(x=>x.id).filter(k=>!OFF.has(k)&&M[k]&&notGood(M[k].f)).sort((a,b)=>M[a].f-M[b].f);
@@ -1546,7 +1548,7 @@ function kennis(){if(!SECTIONS.length){app.innerHTML=`<div class="tbar"><a class
   <h2 class="sec">Per onderdeel</h2><p class="sub">Per onderdeel tellen de laatste 12 vragen mee, uit al je oefeningen, toetsen en examens samen. 90 tot 100 % = super gekend, 80 tot 89 % = goed gekend, 70 tot 79 % = matig gekend, 69 % of minder = onvoldoende gekend. Geschrapte leerstof (zie <a href="#leerstof">De te kennen leerstof</a>) telt niet mee.</p>
   <div class="scroll"><table class="tbl"><thead><tr><th>Onderdeel</th><th>Status</th><th style="text-align:right">Score</th><th style="text-align:right">Vragen</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
   ${weak.length?`<section class="rap" style="margin-top:22px"><h2>Waar je het best nu aan werkt</h2>${weak.slice(0,4).map(k=>`<div class="adv"><b>${esc(secName(k))} (${Math.round(M[k].f*100)} %)</b>Herlees: ${esc(SEC_BY[k].ref)}. Extra oefenen: ${esc(SEC_BY[k].ex)}. <a href="#oefen-${k}">Oefen nu</a></div>`).join('')}</section>`:''}
-  <h2 class="sec">Alle reeds gemaakte oefeningen, toetsen en examens</h2><div class="scroll"><table class="tbl"><thead><tr><th>Datum</th><th>Toets</th><th style="text-align:right">Score</th><th style="text-align:right">%</th></tr></thead><tbody>${atts.map(a=>`<tr><td>${esc(a.datum)}</td><td>${esc(a.titel)}</td><td class="r">${fmt(a.score)} / ${fmt(a.max)}</td><td class="r">${Math.round(100*a.score/a.max)} %</td></tr>`).join('')}</tbody></table></div>`+backupHtml();setupBackup();setupRtabs();window.scrollTo(0,0)}
+  <h2 class="sec">Alle reeds gemaakte oefeningen, toetsen en examens</h2><div class="scroll"><table class="tbl"><thead><tr><th>Datum</th><th>Toets</th><th style="text-align:right">Score</th><th style="text-align:right">%</th></tr></thead><tbody>${atts.map(a=>`<tr><td>${esc(a.datum)}</td><td>${esc(a.titel)}</td><td class="r">${fmt(a.score)} / ${fmt(a.max)}</td><td class="r">${Math.round(100*a.score/a.max)} %</td></tr>`).join('')}</tbody></table></div><p class="cnt" style="margin-top:18px">Resultaten overzetten, het niveau en alles wissen vind je via het tandwiel rechtsboven.</p>`;setupRtabs();window.scrollTo(0,0)}
 
 /* ---------- alle gemaakte oefeningen ---------- */
 let FLT={ok:'alle',sec:'',toets:''};
@@ -1604,7 +1606,7 @@ function backupHtml(){const n=ATT.filter(a=>a.src!=='vast').length,L=NM();
   if(ONLINE&&SYNC.token&&SYNC.ro)return`<section class="rap bk" style="margin-top:26px"><p class="only">Alleen voor meekijkers</p><h2>Instellingen voor ${esc(L)}</h2>
   <p style="margin:0 0 6px">Je bent aangemeld als meekijker. Wat je hier verandert, geldt meteen ook bij ${esc(L)}: het hoogste niveau, en de leerstof die je schrapt (op <a href="#leerstof">De te kennen leerstof</a> of bij een vraag). De toetsen van ${esc(L)} zelf kun je niet veranderen. Je kunt zelf toetsen uitproberen: die tellen niet mee en worden niet bewaard.</p>
   ${LVLSEL()}${P.arch?'':WISBOX('Alle oefentoetsen van '+esc(L)+' voor '+esc(vakNaam(P.vak))+' wissen')}</section>`;
-  if(ONLINE&&SYNC.token)return`<section class="rap" style="margin-top:26px"><h2>Resultaten van de vorige link overzetten</h2><p style="margin:0 0 6px">Maakte je al oefentoetsen op de vorige link? Open die link, ga naar dezelfde periode (de oude toetsen staan in het Archief), maak daar onderaan bij Rapport een code en plak ze hier. Je toetsen en de geschrapte leerstof komen dan mee. Dat hoeft maar één keer.</p>
+  if(ONLINE&&SYNC.token)return`<section class="rap" style="margin-top:26px"><h2>Resultaten van de vorige link overzetten</h2><p style="margin:0 0 6px">Maakte je al oefentoetsen op de vorige link? Open die link, klik op het tandwiel rechtsboven, kies hetzelfde vak en dezelfde periode, en maak daar een code. Plak die code hier. Je toetsen en de geschrapte leerstof komen dan mee. Dat hoeft maar één keer.</p>
   <div><textarea class="ta" id="bkIn" placeholder="Plak hier een code" aria-label="Code om in te laden"></textarea><button class="btn" id="bkLoad">Code inladen</button><p class="msg2" id="ldMsg" role="status"></p></div></section>`;
   return`<section class="rap bk" style="margin-top:26px"><p class="only">Enkel bedoeld voor papa</p><h2>Voortgang bewaren of doorsturen</h2>
   <p style="margin:0 0 6px">Dit deel is <b>enkel voor papa</b>. Maak een code en stuur die alleen naar hem, bijvoorbeeld via mail. Papa plakt de code bij Inladen om je resultaten te bekijken of op een ander toestel verder te zetten.</p>
@@ -1618,18 +1620,27 @@ function setupBackup(){const say=(id,t,ok)=>{const el=$('#'+id);if(!el)return;el
   if($('#bkCopy'))$('#bkCopy').onclick=async()=>{const o=$('#bkOut');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){try{o.select();ok=document.execCommand('copy')}catch(e2){}}
     say('bkMsg',ok?'Gekopieerd! Plak de code waar je wilt.':'Kopiëren lukte niet automatisch. Selecteer de code en kopieer ze zelf.',ok)};
   if($('#bkLoad'))$('#bkLoad').onclick=async()=>{const t=$('#bkIn').value;if(!t.trim())return say('ldMsg','Plak eerst een code in het vak.',false);
-    try{LOADOFF=false;const n=mergeIn(await unpack(t));const lm=(n?`${n} toets${n===1?'':'en'} ingeladen. Je rapport is bijgewerkt.`:'Alle toetsen uit deze code stonden hier al.')+(LOADOFF?` Leerstof overgenomen: ${OFF.size} onderde${OFF.size===1?'el':'len'} geschrapt.`:'');say('ldMsg',lm,true);if(n||LOADOFF)setTimeout(()=>{kennis();say('ldMsg',lm,true);const bk=$('#bkLoad');if(bk)bk.scrollIntoView()},900)}
-    catch(e){say('ldMsg',e&&e.message==='andere periode'?'Deze code hoort bij een andere periode. Open eerst die periode (bv. via Archief) en laad de code daar in.':'Dit is geen geldige code. Kopieer de volledige code, van WC1 tot het einde.',false)}};
+    try{LOADOFF=false;const n=mergeIn(await unpack(t));const lm=(n?`${n} toets${n===1?'':'en'} ingeladen. Je rapport is bijgewerkt.`:'Alle toetsen uit deze code stonden hier al.')+(LOADOFF?` Leerstof overgenomen: ${OFF.size} onderde${OFF.size===1?'el':'len'} geschrapt.`:'');say('ldMsg',lm,true);if(n||LOADOFF)setTimeout(()=>{route();say('ldMsg',lm,true);const bk=$('#bkLoad');if(bk)bk.scrollIntoView()},900)}
+    catch(e){say('ldMsg',e&&e.message==='andere periode'?'Deze code hoort bij een andere periode. Kies bovenaan het vak en de periode waar de code gemaakt werd, en laad ze daar in.':'Dit is geen geldige code. Kopieer de volledige code, van WC1 tot het einde.',false)}};
   if($('#lvlSel'))$('#lvlSel').onchange=e=>{MAXLVL=+e.target.value;saveLvl();say('lvlMsg',`Hoogste niveau is nu ${MAXLVL}. Nieuwe toetsen gebruiken dit meteen.`,true)};
   if(!$('#bkWis'))return;
   $('#bkWis').onclick=()=>{$('#wisBox').hidden=false;$('#bkWis').hidden=true;say('wisMsg',ONLINE?'Geef de code om alle oefentoetsen van deze periode te wissen, op elk toestel.':'Geef de code om alle oefentoetsen te wissen, op dit toestel én online.');$('#wisCode').focus()};
   $('#wisNo').onclick=()=>{$('#wisBox').hidden=true;$('#bkWis').hidden=false;$('#wisCode').value='';say('wisMsg','')};
   const wis=async()=>{if($('#wisCode').value.trim()!=='deleteAll'){$('#wisCode').value='';return say('wisMsg','Verkeerde code. Er is niets gewist.',false)}
-    if(ONLINE){wipeOnline();kennis();say('wisMsg','Alle oefentoetsen van deze periode zijn gewist.',true);return}
+    if(ONLINE){wipeOnline();route();say('wisMsg','Alle oefentoetsen van deze periode zijn gewist.',true);return}
     const ids=ATT.filter(a=>a.src!=='vast').map(a=>a.id);ATT=[];saveLocal();let fail=0;say('wisMsg','Bezig met wissen …');
     try{const db=await Promise.race([DBP,new Promise(r=>setTimeout(()=>r(null),5000))]);if(db){const snap=await db.collection(P.coll).get();const all=new Set([...ids,...snap.docs.map(d=>d.id)]);for(const id of all){try{await db.doc(P.coll+'/'+id).delete()}catch(e){fail++}}}}catch(e){fail++}
-    kennis();say('wisMsg',fail?'De toetsen op dit toestel zijn gewist, maar online lukte het niet volledig. Probeer later opnieuw.':'Alle oefentoetsen zijn gewist.',!fail)};
+    route();say('wisMsg',fail?'De toetsen op dit toestel zijn gewist, maar online lukte het niet volledig. Probeer later opnieuw.':'Alle oefentoetsen zijn gewist.',!fail)};
   $('#wisOk').onclick=wis;$('#wisCode').addEventListener('keydown',e=>{if(e.key==='Enter')wis()})}
+
+/* ---------- instellingen (tandwiel): eerst vak en periode kiezen ---------- */
+function instellingen(){const pers=PERIODS.filter(x=>x.vak===P.vak).sort((a,b)=>(a.arch?1:0)-(b.arch?1:0));
+  app.innerHTML=`<div class="tbar"><a class="btn" href="#">← Overzicht</a></div><h1 class="ttl">Instellingen</h1>
+  <section class="rap setk"><h2>1. Kies het vak</h2><div class="vakken" role="group" aria-label="Vak voor de instellingen">${VAKKEN.map(v=>`<button type="button" data-svak="${v.id}" class="${v.id===P.vak?'on':''}" aria-pressed="${v.id===P.vak}">${esc(v.naam)}</button>`).join('')}</div>
+  <h2 style="margin-top:16px">2. Kies de periode</h2><div class="vakken" role="group" aria-label="Periode voor de instellingen">${pers.map(x=>`<button type="button" data-sper="${x.id}" class="${x.id===P.id?'on':''}" aria-pressed="${x.id===P.id}">${esc(x.naam)}${x.arch?' (archief)':''}</button>`).join('')}</div>
+  <p class="cnt" style="margin:12px 0 0">Alles hieronder geldt voor <b>${esc(vakNaam(P.vak))} · ${esc(P.naam)}</b>. Een code met resultaten hoort altijd bij één vak en één periode: kies hier dezelfde als waar de code gemaakt werd.</p></section>`+backupHtml();setupBackup();
+  $$('[data-svak]').forEach(b=>b.onclick=()=>{const per=PERIODS.find(x=>x.vak===b.dataset.svak&&!x.arch);if(per&&per!==P){usePeriod(per.id);instellingen()}});
+  $$('[data-sper]').forEach(b=>b.onclick=()=>{if(b.dataset.sper!==P.id){usePeriod(b.dataset.sper);instellingen()}});window.scrollTo(0,0)}
 
 /* ---------- uitgewerkte oplossingen van de herhalingsbundels ---------- */
 let SOLM='G';
