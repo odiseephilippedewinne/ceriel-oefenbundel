@@ -133,7 +133,15 @@ input.b:focus,select.b:focus,textarea:focus{outline:3px solid var(--hl);border-c
 .pill.x{background:transparent;color:var(--soft);border:1.5px dashed var(--soft);padding:0 9px}
 .tc.off{opacity:.45;filter:grayscale(1);border-style:dashed}.tc.off:hover,.tc.off:focus-visible{opacity:.75}.tc.off h2{text-decoration:line-through;text-decoration-thickness:1.5px}
 tr.off td{opacity:.45}tr.off td b{text-decoration:line-through}
-.bar i.mid{background:var(--half)}.bar i.low{background:var(--bad)}
+.bar i.mid{background:var(--half)}.bar i.sup{background:var(--blue)}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.rtot{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.rl{margin:0 0 4px;color:var(--soft);font-size:15px}.rbig{font-size:44px;font-weight:700;line-height:1.1;margin-bottom:4px}
+.rmt{background:var(--paper);border-radius:12px;padding:10px 14px}.rmv{font-size:22px;font-weight:700}
+.rpan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.rp{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}.rp h3{font-size:20px;margin:0 0 2px}.rs{margin:0 0 4px;color:var(--soft);font-size:14.5px;line-height:1.5}
+.spk{width:100%;height:auto;display:block}.spk .sv{font-size:12px;font-weight:700;fill:var(--ink)}.spk .sl{font-size:10.5px;fill:var(--soft)}
+.rfb{align-items:start}.bar i.low{background:var(--bad)}
 .tc.hot{background:color-mix(in srgb,var(--blue) 10%,var(--card))}
 a.tc{color:inherit;text-decoration:none}
 .tp{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 7px}
@@ -1294,9 +1302,9 @@ async function loadDb(per){if(ONLINE)return;const db=await Promise.race([DBP,new
   try{const s=await db.doc(per.set).get();if(P!==per)return;if(s.exists&&!(s.metadata&&s.metadata.fromCache)){const o=s.data().off;if(Array.isArray(o)){const before=[...OFF].sort().join();OFF.clear();o.forEach(x=>{if(SEC_BY[x])OFF.add(x)});try{localStorage.setItem(KEY(per.lsl),JSON.stringify([...OFF]))}catch(e){}if(before!==[...OFF].sort().join()&&!CUR)route()}}}catch(e){}}
 function mastery(){const by={};allAtt().filter(a=>!isChal(a)).forEach(a=>a.items.forEach(it=>{if(!it.sec||OFF.has(it.sec))return;(by[it.sec]=by[it.sec]||[]).push({t:a.tijd,s:it.s,p:it.p})}));
   const out={};SECTIONS.forEach(x=>{const L=(by[x.id]||[]).slice(-12);out[x.id]=L.length?{f:L.reduce((a,b)=>a+b.s,0)/L.reduce((a,b)=>a+b.p,0),n:(by[x.id]||[]).length}:null});return out}
-const stat=f=>{if(f==null)return['n','Nog niet geoefend'];const r=Math.round(f*100);return r>=90?['s','Super gekend']:r>=80?['g','Goed gekend']:r>=70?['m','Matig gekend']:['b','Onvoldoende gekend']};
+const stat=f=>{if(f==null)return['n','Nog niet geoefend'];const r=Math.round(f*100+1e-9);return r>=90?['s','Super gekend']:r>=80?['g','Goed gekend']:r>=70?['m','Matig gekend']:['b','Onvoldoende gekend']};
 /* werkpunten = onvoldoende en matig gekend (onder 80 %) */
-const notGood=f=>Math.round(f*100)<80;
+const notGood=f=>Math.round(f*100+1e-9)<80;
 const secName=id=>SEC_BY[id]?`${id.replace(/[abc]$/,'')} ${SEC_BY[id].t}`:'';
 
 /* ---------- aanmoedigingen ---------- */
@@ -1387,7 +1395,7 @@ function menu(){if(!TESTS.length){app.innerHTML=`<p class="hello">${esc(PERIODS.
   const grp={s:[],g:[],m:[],b:[]};SECTIONS.forEach(x=>{if(OFF.has(x.id))return;const s=stat(M[x.id]?M[x.id].f:null)[0];if(grp[s])grp[s].push(x.id)});
   const card=(href,no,title,ch,b,cls)=>`<a class="tc${cls?' '+cls:''}" href="#${href}"><span class="no">${esc(no)}</span><h2>${esc(title)}</h2><span class="ch">${esc(ch)}</span>${b}</a>`;
   const bestBar=a=>a?`<span class="best">Beste score: ${fmt(a.score)} / ${fmt(a.max)}</span><span class="bar"><i style="width:${Math.round(100*a.score/a.max)}%"></i></span>`:'<span class="best">Nog niet gemaakt · elke keer nieuwe varianten</span><span class="bar"><i style="width:0"></i></span>';
-  const mBar=k=>{if(OFF.has(k))return'<span class="best"><span class="pill x">Geschrapt</span> · niet te kennen</span><span class="bar"><i style="width:0"></i></span>';const m=M[k],s=stat(m?m.f:null);return`<span class="best"><span class="pill ${s[0]}">${s[1]}</span>${m?' · '+Math.round(m.f*100)+' %':''}</span><span class="bar"><i class="${s[0]==='m'?'mid':s[0]==='b'?'low':''}" style="width:${m?Math.round(m.f*100):0}%"></i></span>`};
+  const mBar=k=>{if(OFF.has(k))return'<span class="best"><span class="pill x">Geschrapt</span> · niet te kennen</span><span class="bar"><i style="width:0"></i></span>';const m=M[k],s=stat(m?m.f:null);return`<span class="best"><span class="pill ${s[0]}">${s[1]}</span>${m?' · '+Math.round(m.f*100)+' %':''}</span><span class="bar"><i class="${barCls(s[0])}" style="width:${m?Math.round(m.f*100):0}%"></i></span>`};
   const li=ks=>ks.length?'<ul>'+ks.map(k=>`<li>${esc(secName(k))}</li>`).join('')+'</ul>':'<p class="cnt" style="margin:0">Nog niets</p>';
   const n=ATT.filter(a=>a.src!=='vast').length;
   const hi=grp.s.length+grp.g.length>=8?bag('hiG',['Dag Ceriel! Kijk eens hoeveel groen er al bij staat. Knap!','Salve, Ceriel! Je kent al heel wat onderdelen goed.']):n>=5?bag('hiN',[`Dag Ceriel! Al ${n} toetsen gemaakt. Goed bezig, blijf zo doorgaan!`,`Salve, Ceriel! ${n} toetsen achter de rug. Dat is pas trainen!`]):n?bag('hi1',['Dag Ceriel! Fijn dat je weer komt oefenen.','Salve, Ceriel! Klaar voor een nieuwe ronde?','Welkom terug, Ceriel! Uil Pi heeft al op je gewacht.']):nmz('Dag Ceriel! Klaar om te oefenen? Kies een toets of een onderdeel om te beginnen.');
@@ -1484,7 +1492,7 @@ function extraMsg(by,good,weak){const prev=allAtt().filter(a=>a.toets===CUR.id&&
 function summary(){const{s,m}=totals(),pc=Math.round(s/m*100)/100,mood=pc>=.9?'cheer':pc>=.7?'happy':'think',M=mastery();
   const msg=pc>=.95?bag('s9',['Fantastisch, Ceriel! Dit is examenniveau, en meer.','Wauw, wat een score! Hier mag je trots op zijn.','Bijna foutloos. Summa cum laude!']):pc>=.8?bag('s75',['Sterk gedaan, Ceriel! Nog een paar puntjes bijschaven en het zit perfect.','Mooi resultaat! Je bent er bijna helemaal.','Heel goed! Kijk nog even naar die paar foutjes.']):pc>=.7?bag('s55',['Goed bezig, Ceriel! Bekijk je fouten en probeer opnieuw met nieuwe varianten.','Je bent op de goede weg. Met wat extra oefenen kom je er zeker.','Een degelijke basis. Nu de werkpunten aanpakken!']):bag('s0',['Niet getreurd, Ceriel: van fouten leer je het meest. Lees de uitleg, kijk in je cursus en probeer opnieuw.','Dit was een stevige training. Elke keer dat je oefent, word je sterker.','Moeilijk? Dat is net het moment waarop je bijleert. Kies één onderdeel en oefen dat eerst.']);
   const by={};RES.forEach(r=>{const k=r.q.sec||'?';const o=by[k]=by[k]||{s:0,p:0};o.s+=r.s;o.p+=r.q.p});
-  const rows=Object.entries(by).filter(([k])=>SEC_BY[k]).map(([k,o])=>{const f=o.s/o.p,st=stat(f);return`<div class="rrow"><span class="n">${esc(secName(k))}</span><span class="s">${fmt(o.s)} / ${fmt(o.p)}</span><span class="bar"><i class="${st[0]==='m'?'mid':st[0]==='b'?'low':''}" style="width:${Math.round(f*100)}%"></i></span><span class="pill ${st[0]}">${st[1]}</span></div>`}).join('');
+  const rows=Object.entries(by).filter(([k])=>SEC_BY[k]).map(([k,o])=>{const f=o.s/o.p,st=stat(f);return`<div class="rrow"><span class="n">${esc(secName(k))}</span><span class="s">${fmt(o.s)} / ${fmt(o.p)}</span><span class="bar"><i class="${barCls(st[0])}" style="width:${Math.round(f*100)}%"></i></span><span class="pill ${st[0]}">${st[1]}</span></div>`}).join('');
   const E=Object.entries(by).filter(([k])=>SEC_BY[k]),good=E.filter(([k,o])=>!notGood(o.s/o.p)),weak=E.filter(([k,o])=>notGood(o.s/o.p)).sort((a,b)=>a[1].s/a[1].p-b[1].s/b[1].p);
   const trend=k=>M[k]?` Over al je toetsen samen: ${Math.round(M[k].f*100)} %.`:'';
   $('#res').innerHTML=`<section class="res"><div>${owl(mood)}</div><div><div class="big">${fmt(s)} / ${fmt(m)}</div><div class="bar" style="margin:8px 0"><i style="width:${Math.round(pc*100)}%"></i></div>
@@ -1534,10 +1542,11 @@ function kennis(){if(!SECTIONS.length){app.innerHTML=`<div class="tbar"><a class
     return hd+`<tr${off?' class="off"':''}><td><b>${esc(secName(x.id))}</b><br><span class="cnt">${esc(x.ref)}</span></td><td><span class="pill ${st[0]}">${st[1]}</span></td><td class="r">${m&&!off?Math.round(m.f*100)+' %':'–'}</td><td class="r">${m?m.n:0}</td><td>${off?'':`<a class="btn sm" href="#oefen-${x.id}">Oefen</a>`}</td></tr>`}).join('');
   const weak=SECTIONS.map(x=>x.id).filter(k=>!OFF.has(k)&&M[k]&&notGood(M[k].f)).sort((a,b)=>M[a].f-M[b].f);
   app.innerHTML=`<div class="tbar"><a class="btn" href="#">← Overzicht</a><a class="btn pri" href="#werkpunten">Start een werkpuntentoets</a></div><h1 class="ttl">Rapport</h1>
-  <p class="sub">Per onderdeel tellen de laatste 12 vragen mee, uit al je toetsen. 90 tot 100 % = super gekend, 80 tot 89 % = goed gekend, 70 tot 79 % = matig gekend, 69 % of minder = onvoldoende gekend. Geschrapte leerstof (zie <a href="#leerstof">De te kennen leerstof</a>) telt niet mee.</p>
+  ${rtabBar()}
+  <h2 class="sec">Per onderdeel</h2><p class="sub">Per onderdeel tellen de laatste 12 vragen mee, uit al je oefeningen, toetsen en examens samen. 90 tot 100 % = super gekend, 80 tot 89 % = goed gekend, 70 tot 79 % = matig gekend, 69 % of minder = onvoldoende gekend. Geschrapte leerstof (zie <a href="#leerstof">De te kennen leerstof</a>) telt niet mee.</p>
   <div class="scroll"><table class="tbl"><thead><tr><th>Onderdeel</th><th>Status</th><th style="text-align:right">Score</th><th style="text-align:right">Vragen</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
   ${weak.length?`<section class="rap" style="margin-top:22px"><h2>Waar je het best nu aan werkt</h2>${weak.slice(0,4).map(k=>`<div class="adv"><b>${esc(secName(k))} (${Math.round(M[k].f*100)} %)</b>Herlees: ${esc(SEC_BY[k].ref)}. Extra oefenen: ${esc(SEC_BY[k].ex)}. <a href="#oefen-${k}">Oefen nu</a></div>`).join('')}</section>`:''}
-  <h2 class="sec">Alle reeds gemaakte oefeningen, toetsen en examens</h2><div class="scroll"><table class="tbl"><thead><tr><th>Datum</th><th>Toets</th><th style="text-align:right">Score</th><th style="text-align:right">%</th></tr></thead><tbody>${atts.map(a=>`<tr><td>${esc(a.datum)}</td><td>${esc(a.titel)}</td><td class="r">${fmt(a.score)} / ${fmt(a.max)}</td><td class="r">${Math.round(100*a.score/a.max)} %</td></tr>`).join('')}</tbody></table></div>`+backupHtml();setupBackup();window.scrollTo(0,0)}
+  <h2 class="sec">Alle reeds gemaakte oefeningen, toetsen en examens</h2><div class="scroll"><table class="tbl"><thead><tr><th>Datum</th><th>Toets</th><th style="text-align:right">Score</th><th style="text-align:right">%</th></tr></thead><tbody>${atts.map(a=>`<tr><td>${esc(a.datum)}</td><td>${esc(a.titel)}</td><td class="r">${fmt(a.score)} / ${fmt(a.max)}</td><td class="r">${Math.round(100*a.score/a.max)} %</td></tr>`).join('')}</tbody></table></div>`+backupHtml();setupBackup();setupRtabs();window.scrollTo(0,0)}
 
 /* ---------- alle gemaakte oefeningen ---------- */
 let FLT={ok:'alle',sec:'',toets:''};
@@ -1642,6 +1651,101 @@ function archief(){const cards=PERIODS.filter(x=>x.arch&&x.vak===P.vak).map(x=>{
   app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{usePeriod(b.dataset.open);if(location.hash==='#'||location.hash==='')route();else location.hash=''});
   (async()=>{const db=await Promise.race([DBP,new Promise(r=>setTimeout(()=>r(null),6000))]);if(!db)return;for(const x of PERIODS.filter(y=>y.arch&&y.vak===P.vak)){try{const snap=await db.collection(x.coll).get();const el=$('#arch-'+x.id);if(el&&snap.docs.length)el.textContent=`${snap.docs.length} toetsen online bewaard`}catch(e){}}})();
   window.scrollTo(0,0)}
+
+/* ---------- rapport met tabbladen: oefeningen, toetsen, examen (grafieken en feedback van uil Pi) ---------- */
+let RTAB='oef';try{RTAB=localStorage.getItem('ceriel-rapport-tab')||'oef'}catch(e){}
+const rpc=f=>Math.round(f*100+1e-9);
+const rPct=a=>a.max>0?a.score/a.max:0;
+const dmy=t=>{const d=new Date(t);return isNaN(d)?'':d.getDate()+'/'+(d.getMonth()+1)};
+const byTime=(a,b)=>a.tijd<b.tijd?-1:1;
+const ravg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const tNames=a=>a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1];
+const actSecs=()=>SECTIONS.map(x=>x.id).filter(k=>!OFF.has(k));
+const barCls=s=>s==='s'?'sup':s==='m'?'mid':s==='b'?'low':'';
+function mastOf(list){const by={};list.forEach(a=>{if(isChal(a))return;(a.items||[]).forEach(it=>{if(!it.sec||OFF.has(it.sec))return;(by[it.sec]=by[it.sec]||[]).push({t:a.tijd,s:it.s,p:it.p})})});
+  const out={};SECTIONS.forEach(x=>{const L=(by[x.id]||[]).sort((p,q)=>p.t<q.t?-1:1).slice(-12),P=L.reduce((a,b)=>a+b.p,0);out[x.id]=L.length&&P>0?{f:L.reduce((a,b)=>a+b.s,0)/P,n:(by[x.id]||[]).length}:null});return out}
+/* kleine grafiek met de vier niveaus als achtergrond: 90+ super, 80-89 goed, 70-79 matig, <70 onvoldoende */
+function spark(pts,lbl){const W=200,x0=16,x1=184,yy=f=>100-Math.max(0,Math.min(1,f))*90;
+  const band=(a,b,c,o)=>`<rect x="8" y="${yy(b)}" width="184" height="${yy(a)-yy(b)}" style="fill:${c};opacity:${o}"/>`;
+  let g=band(.9,1,'var(--blue)',.15)+band(.8,.9,'var(--ok)',.15)+band(.7,.8,'var(--half)',.15)+band(0,.7,'var(--bad)',.09);
+  if(!pts.length)return`<svg class="spk" viewBox="0 0 ${W} 128" role="img" aria-label="Nog geen pogingen">${g}<text x="100" y="60" text-anchor="middle" class="sl">Nog geen pogingen</text></svg>`;
+  const P=pts.slice(-8),n=P.length,X=i=>n===1?100:x0+i*(x1-x0)/(n-1),all=n<=6;
+  if(n>1)g+=`<polyline points="${P.map((p,i)=>X(i)+','+yy(p.f)).join(' ')}" fill="none" style="stroke:var(--ink)" stroke-width="2"/>`;
+  P.forEach((p,i)=>{const x=X(i),y=yy(p.f);g+=`<circle cx="${x}" cy="${y}" r="4" style="fill:var(--ink)"/>`;
+    if(all||i===0||i===n-1){const ty=y>28?y-8:y+17;g+=`<text x="${x}" y="${ty}" text-anchor="middle" class="sv">${rpc(p.f)}</text><text x="${x}" y="114" text-anchor="middle" class="sl">${dmy(p.t)}</text>`}});
+  return`<svg class="spk" viewBox="0 0 ${W} 122" role="img" aria-label="${esc(lbl||'Verloop')}: ${P.map(p=>rpc(p.f)+' %').join(', ')}">${g}</svg>`}
+const pillOf=f=>{const s=stat(f);return`<span class="pill ${s[0]}">${s[1]}</span>`};
+const bigTot=(f,lab,extra,leeg='Nog niet gemaakt')=>`<div class="rtot"><div><p class="rl">${lab}</p><div class="rbig">${f==null?'–':rpc(f)+' %'}</div>${f==null?`<span class="pill n">${leeg}</span>`:pillOf(f)}</div>${extra.map(([l,v])=>`<div class="rmt"><p class="rl">${l}</p><div class="rmv">${v}</div></div>`).join('')}</div>`;
+const fbBox=(mood,lines,btns)=>`<div class="fun rfb"><div>${owl(mood)}</div><div><h3 class="hand" style="font-size:24px;margin:0 0 6px">Feedback van uil Pi</h3>${lines.map(l=>`<p style="margin:0 0 8px">${l}</p>`).join('')}${btns.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">${btns.map(([h,t])=>`<a class="btn sm" href="#${h}">${esc(t)}</a>`).join('')}</div>`:''}</div></div>`;
+const moodOf=f=>f==null?'think':rpc(f)>=90?'cheer':rpc(f)>=70?'happy':'think';
+const trendLine=(fs,wat)=>{if(fs.length<4)return'';const k=Math.min(3,Math.floor(fs.length/2)),d=rpc(ravg(fs.slice(-k)))-rpc(ravg(fs.slice(-2*k,-k)));
+  const w=k===1?'je laatste '+wat+' ging':'je laatste '+k+' '+wat+' gingen',v=k===1?'de vorige':'de '+k+' ervoor';
+  return d>=5?`Je gaat vooruit: ${w} gemiddeld ${d} procentpunten beter dan ${v}.`:d<=-5?`Opgelet: ${w} gemiddeld ${-d} procentpunten minder goed dan ${v}. Neem rustig de uitleg erbij en probeer het opnieuw.`:`Je scores blijven ongeveer gelijk: ${w} even goed als ${v}.`};
+const openTxt=(f,lead)=>{const s=stat(f)[0],N=esc(NM());lead=lead.replace('#',rpc(f)+' %');return s==='s'?`Super, ${N}! ${lead}: dit zit echt goed.`:s==='g'?`Goed bezig, ${N}! ${lead}: je kent het grootste deel goed.`:s==='m'?`${lead}, ${N}. Er zit al heel wat, maar een paar stukken verdienen nog extra oefening.`:`${lead}, ${N}. Geen paniek: neem één onderdeel per keer en lees eerst de theorie (knop 📖 Theorie en uitleg bij de oefeningen).`};
+const sName=k=>esc(secName(k));
+const finT=()=>TESTS.find(t=>isFinal(t));
+const tHref=t=>'toets'+(TESTS.indexOf(t)+1);
+
+function tabOef(){const L=allAtt().filter(a=>typeof a.toets==='string'&&a.toets.startsWith('oefen-')&&SEC_BY[a.toets.slice(6)]).sort(byTime);
+  const M=mastOf(L),act=actSecs(),done=act.filter(k=>M[k]),tot=done.length?ravg(done.map(k=>M[k].f)):null,H=HFD();
+  const hF={};H.forEach(h=>{const ks=done.filter(k=>SEC_BY[k].h===h);hF[h]=ks.length?ravg(ks.map(k=>M[k].f)):null});
+  const pan=H.map(h=>{const ks=act.filter(k=>SEC_BY[k].h===h),dn=ks.filter(k=>M[k]),pts=L.filter(a=>SEC_BY[a.toets.slice(6)].h===h).map(a=>({f:rPct(a),t:a.tijd}));
+    const head=!ks.length?'<span class="pill x">Geschrapt</span>':hF[h]==null?'nog niet geoefend':`gemiddeld ${rpc(hF[h])} % ${pillOf(hF[h])}`;
+    return`<div class="rp"><h3>${esc(h)}</h3><p class="rs">${head}<br>${dn.length} van ${ks.length} onderdelen geoefend · ${pts.length} reeks${pts.length===1?'':'en'}</p>${spark(pts,h)}</div>`}).join('');
+  const lines=[],btns=[];
+  if(!L.length)lines.push('Je hebt nog geen oefenreeksen gemaakt. Kies bij <a href="#">Toetsen en oefeningen</a> een onderdeel bij "Oefenen per onderdeel" en begin op niveau 1.');
+  else{lines.push(openTxt(tot,'Gemiddeld #'));
+    const todo=act.filter(k=>!M[k]);if(todo.length)lines.push(`Je oefende al ${done.length} van de ${act.length} onderdelen. Nog niet geoefend: ${todo.length>3?todo.slice(0,3).map(sName).join(', ')+` en nog ${todo.length-3} andere`:tNames(todo.map(sName))}.`);else lines.push(`Je oefende alle ${act.length} onderdelen al minstens één keer. Knap!`);
+    const hf=H.filter(h=>hF[h]!=null).sort((a,b)=>hF[b]-hF[a]);
+    if(hf.length>=2&&rpc(hF[hf[0]])-rpc(hF[hf[hf.length-1]])>=5)lines.push(`Je sterkste hoofdstuk is ${esc(hf[0])} (${rpc(hF[hf[0]])} %). In ${esc(hf[hf.length-1])} (${rpc(hF[hf[hf.length-1]])} %) valt nog het meest te winnen.`);
+    const tr=trendLine(L.map(rPct),'oefenreeksen');if(tr)lines.push(tr);
+    const weak=done.filter(k=>rpc(M[k].f)<80).sort((a,b)=>M[a].f-M[b].f).slice(0,3);
+    if(weak.length){lines.push(`Oefen eerst: ${tNames(weak.map(k=>`<b>${sName(k)}</b> (${rpc(M[k].f)} %)`))}. Bij elke vraag vind je met de knop 📖 de theorie en de plaats in je cursus.`);weak.forEach(k=>btns.push(['oefen-'+k,'Oefen '+secName(k)]))}
+    else if(todo.length)todo.slice(0,2).forEach(k=>btns.push(['oefen-'+k,'Oefen '+secName(k)]))}
+  return bigTot(tot,'Totaal oefeningen',[['Onderdelen geoefend',`${done.length} van ${act.length}`],['Oefenreeksen gemaakt',String(L.length)]],'Nog niet geoefend')+
+    `<p class="cnt" style="margin:6px 0 12px">Totaal = het gemiddelde van je geoefende onderdelen, telkens over de laatste 12 vragen uit je oefenreeksen per onderdeel.</p><div class="rpan">${pan}</div>`+fbBox(moodOf(tot),lines,btns)}
+
+function tabToets(){const AA=allAtt(),rows=TESTS.filter(t=>!isFinal(t)).map(t=>{const A=AA.filter(a=>a.toets===t.id).sort(byTime);return{t,A,last:A.length?rPct(A[A.length-1]):null}});
+  const made=rows.filter(r=>r.last!=null),tot=made.length?ravg(made.map(r=>r.last)):null,best=made.slice().sort((a,b)=>b.last-a.last);
+  const W=AA.filter(a=>a.toets==='werkpunten').sort(byTime);
+  const panel=(title,A,note)=>{const l=A.length?rPct(A[A.length-1]):null;return`<div class="rp"><h3>${esc(title)}</h3><p class="rs">${l==null?'nog niet gemaakt':`laatste ${rpc(l)} % ${pillOf(l)}`}<br>${A.length} poging${A.length===1?'':'en'}${note?' · '+note:''}</p>${spark(A.map(a=>({f:rPct(a),t:a.tijd})),title)}</div>`};
+  let pan=rows.map(r=>panel(r.t.no+': '+r.t.title,r.A,'')).join('');if(W.length)pan+=panel('Werkpuntentoets',W,'telt niet mee in het totaal');
+  const lines=[],btns=[],F=finT();
+  if(!rows.length)lines.push('In deze periode zijn er nog geen toetsen.');
+  else if(!made.length){lines.push(`Je hebt nog geen toetsen gemaakt. Begin met ${esc(rows[0].t.no)}: dan zie je meteen waar je staat.`);btns.push([tHref(rows[0].t),'Maak '+rows[0].t.no.toLowerCase()])}
+  else{lines.push(openTxt(tot,'Over je toetsen haal je gemiddeld #'));
+    const prog=rows.filter(r=>r.A.length>=2).map(r=>({r,a:rpc(rPct(r.A[0])),b:rpc(r.last)})).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
+    if(prog.length&&prog[0].b-prog[0].a>=5)lines.push(`Bij ${esc(prog[0].r.t.no)} ging je van ${prog[0].a} % naar ${prog[0].b} %. Mooi zo, dat is echte vooruitgang!`);
+    rows.filter(r=>r.A.length>=2).forEach(r=>{const p=rpc(rPct(r.A[r.A.length-2])),l=rpc(r.last);if(p-l>=10)lines.push(`Je laatste poging van ${esc(r.t.no)} ging minder goed (${p} % → ${l} %). Bekijk je fouten en probeer opnieuw met nieuwe varianten.`)});
+    if(best.length>=2&&rpc(best[0].last)-rpc(best[best.length-1].last)>=5)lines.push(`${esc(best[0].t.no)} is je sterkste toets (${rpc(best[0].last)} %). ${esc(best[best.length-1].t.no)} (${rpc(best[best.length-1].last)} %) vraagt nog de meeste aandacht.`);
+    const todo=rows.filter(r=>r.last==null);if(todo.length){lines.push(`Nog niet gemaakt: ${tNames(todo.map(r=>esc(r.t.no)))}.`);todo.slice(0,2).forEach(r=>btns.push([tHref(r.t),'Maak '+r.t.no.toLowerCase()]))}
+    if(F&&!P.arch){const u=examUnlock();if(u.ok)lines.push('Op elke toets haalde je al meer dan 60 %: het examen staat voor je open!');else{const nok=u.st.filter(x=>x.b!==null&&!x.ok).map(x=>esc(x.t.no));if(nok.length)lines.push(`Voor het examen moet je op elke toets meer dan 60 % halen. Nog niet gelukt bij ${tNames(nok)}.`)}}
+    const zw=made.filter(r=>rpc(r.last)<80).sort((a,b)=>a.last-b.last);if(zw.length)btns.push([tHref(zw[0].t),zw[0].t.no+' opnieuw']);
+    if(Object.values(mastery()).some(m=>m&&notGood(m.f)))btns.push(['werkpunten','Start een werkpuntentoets'])}
+  return bigTot(tot,'Totaal toetsen',[['Toetsen gemaakt',`${made.length} van ${rows.length}`],['Sterkste toets',best.length?`${esc(best[0].t.no)} · ${rpc(best[0].last)} %`:'–']])+
+    `<p class="cnt" style="margin:6px 0 12px">Totaal = het gemiddelde van je laatste score per toets. De werkpuntentoets telt niet mee.</p><div class="rpan">${pan}</div>`+fbBox(moodOf(tot),lines,btns)}
+
+function tabExam(){const F=finT();if(!F)return`<div class="rap"><p style="margin:0">In deze periode is er (nog) geen examen.</p></div>`;
+  const A=allAtt().filter(a=>a.toets===F.id).sort(byTime),locked=finLocked(F),u=examUnlock(),last=A.length?rPct(A[A.length-1]):null,best=A.length?Math.max(...A.map(rPct)):null,nq=F.items.filter(q=>q.p).length;
+  const lines=[],btns=[];let hs='';
+  if(!A.length){if(!locked){lines.push(`Je ${esc(F.no.toLowerCase())} staat klaar! Het telt ${nq} vragen over alle leerstof, op ${lvTxt(lvRange('exam'))}, met elke keer nieuwe varianten.`);btns.push([tHref(F),'Start '+F.no.toLowerCase()])}
+    else{const ok=u.st.filter(x=>x.ok).length;lines.push(`Het examen gaat open zodra je op elke toets meer dan 60 % haalde. Dat lukte al bij ${ok} van de ${u.st.length} toetsen.`);
+      const nok=u.st.filter(x=>!x.ok);lines.push(nok.every(x=>x.b===null)?`Je hebt nog geen toetsen gemaakt. Begin met ${esc(u.st[0].t.no)}.`:`Nog te doen: ${tNames(nok.map(x=>esc(x.t.no)+(x.b===null?' (nog niet gemaakt)':` (beste ${rpc(x.b)} %)`)))}.`);nok.slice(0,2).forEach(x=>btns.push([tHref(x.t),x.t.no]))}}
+  else{const hf={};(A[A.length-1].items||[]).forEach(i=>{if(!i.sec||OFF.has(i.sec)||!SEC_BY[i.sec])return;const h=SEC_BY[i.sec].h,o=hf[h]=hf[h]||{s:0,p:0};o.s+=i.s;o.p+=i.p});
+    const H=HFD().filter(h=>hf[h]&&hf[h].p>0);
+    hs=`<div class="rap" style="margin-top:14px"><h3 class="hand" style="font-size:24px;margin:0 0 4px">Per hoofdstuk in je laatste ${esc(F.no.toLowerCase())}</h3>${H.map(h=>{const f=hf[h].s/hf[h].p,s=stat(f);return`<div class="rrow"><span class="n">${esc(h)}</span><span class="s">${fmt(hf[h].s)} / ${fmt(hf[h].p)}</span><span class="bar"><i class="${barCls(s[0])}" style="width:${rpc(f)}%"></i></span><span class="pill ${s[0]}">${s[1]}</span></div>`}).join('')}</div>`;
+    lines.push(openTxt(last,`Op je laatste ${F.no.toLowerCase()} haalde je #`));
+    if(A.length>=2){const d=rpc(last)-rpc(rPct(A[A.length-2]));lines.push(d>=3?`Dat is ${d} procentpunten beter dan de vorige keer. Top!`:d<=-3?`Dat is ${-d} procentpunten minder dan de vorige keer. Geen zorgen: elke keer krijg je andere varianten.`:'Dat is ongeveer even goed als de vorige keer.');if(rpc(best)>rpc(last))lines.push(`Je beste score tot nu toe: ${rpc(best)} %.`)}
+    const hs2=H.slice().sort((a,b)=>hf[b].s/hf[b].p-hf[a].s/hf[a].p);
+    if(hs2.length>=2){const hi=hs2[0],lo=hs2[hs2.length-1],fh=rpc(hf[hi].s/hf[hi].p),fl=rpc(hf[lo].s/hf[lo].p);if(fh-fl>=5){lines.push(`Sterkste hoofdstuk: ${esc(hi)} (${fh} %). Het meest te winnen in ${esc(lo)} (${fl} %).`);
+      const M=mastery(),wk=actSecs().filter(k=>SEC_BY[k].h===lo&&M[k]&&notGood(M[k].f)).sort((a,b)=>M[a].f-M[b].f).slice(0,2);wk.forEach(k=>btns.push(['oefen-'+k,'Oefen '+secName(k)]))}}
+    btns.push([tHref(F),F.no+' opnieuw (nieuwe varianten)'])}
+  return bigTot(last,'Laatste '+F.no.toLowerCase(),[['Beste score',best==null?'–':rpc(best)+' %'],['Keer gemaakt',String(A.length)]])+
+    `<p class="cnt" style="margin:6px 0 12px">${locked?'🔒 Het examen is nog op slot.':`${esc(F.no)}: ${nq} vragen over alle leerstof, op ${lvTxt(lvRange('exam'))}.`}</p><div class="rpan"><div class="rp" style="grid-column:1/-1;max-width:340px"><h3>Al je pogingen</h3><p class="rs">${A.length} poging${A.length===1?'':'en'}</p>${spark(A.map(a=>({f:rPct(a),t:a.tijd})),F.no)}</div></div>`+hs+fbBox(moodOf(last),lines,btns)}
+
+function rtabHtml(){return RTAB==='toets'?tabToets():RTAB==='exam'?tabExam():tabOef()}
+function rtabBar(){return`<div class="rtabs" role="tablist">${[['oef','Oefeningen'],['toets','Toetsen'],['exam','Examen']].map(([k,n])=>`<button type="button" class="btn${RTAB===k?' pri':''}" role="tab" aria-selected="${RTAB===k}" data-rtab="${k}">${n}</button>`).join('')}</div><div id="rtab">${rtabHtml()}</div>`}
+function setupRtabs(){$$('[data-rtab]').forEach(b=>b.onclick=()=>{RTAB=b.dataset.rtab;try{localStorage.setItem('ceriel-rapport-tab',RTAB)}catch(e){}$$('[data-rtab]').forEach(x=>{const on=x===b;x.classList.toggle('pri',on);x.setAttribute('aria-selected',on)});$('#rtab').innerHTML=rtabHtml()})}
 
 /* ---------- aanmelden en online bewaren (alleen in de online versie, met API_URL) ---------- */
 const STORE_S='cob-sessie-v1';
