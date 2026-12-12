@@ -134,7 +134,7 @@ input.b:focus,select.b:focus,textarea:focus{outline:3px solid var(--hl);border-c
 .pill.x{background:transparent;color:var(--soft);border:1.5px dashed var(--soft);padding:0 9px}
 .tc.off{opacity:.45;filter:grayscale(1);border-style:dashed}.tc.off:hover,.tc.off:focus-visible{opacity:.75}.tc.off h2{text-decoration:line-through;text-decoration-thickness:1.5px}
 tr.off td{opacity:.45}tr.off td b{text-decoration:line-through}
-.bar i.mid{background:var(--half)}.bar i.sup{background:var(--blue)}
+.bar i.mid{background:var(--half)}.tc .best.l3{font-size:13px;display:block;margin-top:-2px}.bar i.sup{background:var(--blue)}
 .rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
 .rtot{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
 .rl{margin:0 0 4px;color:var(--soft);font-size:15px}.rbig{font-size:44px;font-weight:700;line-height:1.1;margin-bottom:4px}
@@ -262,7 +262,7 @@ const joke=()=>bag('grap',JOKES);
 /* ---------- toetsen ---------- */
 const N='&emsp;';
 const TESTS_P1=[
-{id:'T1',no:'Toets 1',title:'Natuurlijke getallen',ch:'G1 natuurlijke getallen · G2 bewerkingen met natuurlijke getallen',items:[
+{id:'T1',no:'Toets 1',title:'Natuurlijke getallen',ch:'G1 natuurlijke getallen | G2 bewerkingen met natuurlijke getallen',items:[
 {t:'def',q:'Vul de definitie aan: <b>Een natuurlijk getal is …</b>',m:'een getal dat je gebruikt bij het tellen van aantallen.',kw:[['tel'],['aantal']],p:1},
 {t:'mc',q:'Ons talstelsel is een <b>positiestelsel</b>. Wat betekent dat?',o:['De waarde van een cijfer hangt af van zijn plaats in het getal.','Er bestaan maar tien getallen.','Je groepeert per vijf, zoals bij turven.','Een cijfer heeft altijd dezelfde waarde.'],a:[0],p:1},
 {t:'fill',q:`Noteer het natuurlijke getal.
@@ -304,7 +304,7 @@ De som van de drie termen is «n:170».`,p:2},
 a) Als de deler 1 is, dan is het quotiënt gelijk aan het «o:deeltal|product|verschil#deeltal».
 b) Als een product 0 is, dan is minstens één «o:factor|term|deler#factor» gelijk aan 0.`,p:1}
 ]},
-{id:'T2',no:'Toets 2',title:'Gehele getallen',ch:'G3 gehele getallen, getallenas, assenstelsel · G4 optellen en aftrekken',items:[
+{id:'T2',no:'Toets 2',title:'Gehele getallen',ch:'G3 gehele getallen, getallenas, assenstelsel | G4 optellen en aftrekken',items:[
 {t:'def',q:'Vul de definitie aan: <b>Een geheel getal is …</b>',m:'het verschil van twee natuurlijke getallen.',kw:[['verschil'],['twee','2'],['natuurlijk']],p:1},
 {t:'fill',q:`Noteer als een positief of negatief getal.
 a) Een duiker zwemt 12 m onder het wateroppervlak: «n:-12»
@@ -341,7 +341,7 @@ b) Lotte staat 35 euro in het rood en krijgt 50 euro. Haar rekening staat nu op 
 c) 's Ochtends is het −6 °C. 's Middags is het 9 graden warmer. Het is dan «n:3» °C.`,p:3,x:'a) −240 + 85 = −155. b) −35 + 50 = 15. c) −6 + 9 = 3.'},
 {t:'fill',star:1,q:`Welk getal ligt precies in het midden tussen −14 en 6? «n:-4»`,p:1,x:'Van −14 tot 6 zijn 20 stappen. De helft is 10: −14 + 10 = −4.'}
 ]},
-{id:'T3',no:'Toets 3',title:'Breuken en decimale getallen',ch:'G5 rationale getallen · G6 bewerkingen met breuken · G7 decimale getallen',items:[
+{id:'T3',no:'Toets 3',title:'Breuken en decimale getallen',ch:'G5 rationale getallen | G6 bewerkingen met breuken | G7 decimale getallen',items:[
 {t:'def',q:'Vul de definitie aan: <b>Een rationaal getal is …</b>',m:'het quotiënt van twee gehele getallen waarvan de deler niet 0 is.',kw:[['quotiënt','quotient','deling','gedeeld'],['geheel','gehele'],['deler','noemer'],['niet 0','niet nul','geen 0','geen nul','verschillend van 0','verschillend van nul','≠']],p:1.5},
 {t:'def',q:'Vul de definitie aan: <b>Een basisbreuk is …</b>',m:'een breuk die je niet meer kunt vereenvoudigen.',kw:[['breuk'],['niet meer','niet verder'],['vereenvoudig']],p:1},
 {t:'def',q:'Vul de definitie aan: <b>Gelijknamige breuken zijn …</b>',m:'breuken met dezelfde noemer.',kw:[['breuk'],['zelfde','gelijke'],['noemer']],p:1},
@@ -377,7 +377,7 @@ c) 0,0372 op 2 decimalen: «x:0,04»${N}d) 4,449 km tot op 1 km: «x:4» km`,p:2
 a) Voor 6 pannenkoeken heb je 250 ml melk nodig. Voor 21 pannenkoeken heb je «n:875» ml melk nodig.
 b) 26 leerlingen gaan roeien in bootjes voor 4 personen. Er zijn «n:7» bootjes nodig.`,p:2,x:'a) 250 : 6 · 21 = 875. b) 26 : 4 = 6,5: voor de laatste 2 leerlingen heb je nog een bootje nodig.'}
 ]},
-{id:'T4',no:'Toets 4',title:'Decimale getallen en procent',ch:'G8 bewerkingen met decimale getallen · G9 procent, schaal en kans · machten en vierkantswortels',items:[
+{id:'T4',no:'Toets 4',title:'Decimale getallen en procent',ch:'G8 bewerkingen met decimale getallen | G9 procent, schaal en kans | machten en vierkantswortels',items:[
 {t:'head',q:'Deel 1 · zonder rekenmachine'},
 {t:'fill',q:`Reken uit zonder rekenmachine.
 a) 2,4 · 0,03 = «n:0,072»${N}b) 5,6 : 0,07 = «n:80»
@@ -412,7 +412,7 @@ c) Je kiest een getal van 1 tot en met 20. Kans op een veelvoud van 3: «f:3/10�
 {t:'fill',star:1,q:`In een klas van 22 leerlingen worden elke les 2 leerlingen overhoord, telkens andere. Na 4 lessen is Noor nog niet aan de beurt geweest. De kans dat ze in de vijfde les overhoord wordt, is «f:1/7».`,p:1.5,x:'Na 4 lessen zijn 8 leerlingen geweest. Er blijven 14 over, van wie er 2 aan de beurt komen: 2/14 = 1/7.'},
 {t:'fill',star:1,q:`Een club groeit van 80 naar 92 leden. Dat is een stijging van «n:15» %.`,p:1,x:'92/80 = 1,15 = 115 %.'}
 ]},
-{id:'T5',no:'Toets 5',title:'Verzamelingen',ch:'G10 verzameling en element · G11 deelverzameling · G12 doorsnede, unie, verschil',items:[
+{id:'T5',no:'Toets 5',title:'Verzamelingen',ch:'G10 verzameling en element | G11 deelverzameling | G12 doorsnede, unie, verschil',items:[
 {t:'def',q:'Vul de definitie aan: <b>Een verzameling is …</b>',m:'een geheel van objecten die je elementen noemt.',kw:[['geheel','groep'],['object','ding','voorwerp'],['element']],p:1},
 {t:'def',q:'Vul de definitie aan: <b>De unie van twee verzamelingen A en B is …</b>',m:'de verzameling van alle elementen die tot A of tot B behoren.',kw:[['verzameling'],['element'],[' of ']],p:1},
 {t:'def',q:'Vul de definitie aan: <b>De doorsnede van twee verzamelingen A en B is …</b>',m:'de verzameling van alle elementen die tot A en tot B behoren.',kw:[['verzameling'],['element'],[' en ']],p:1},
@@ -453,7 +453,7 @@ b) Als x ∉ A en x ∈ B, dan is x «#∉» A \\ B.
 c) Als x ∈ A en x ∈ B, dan is x «#∉» B \\ A.
 d) Als x ∈ A ∩ B, dan is x «#∈» A.`,p:1}
 ]},
-{id:'T6',no:'Toets 6',title:'Ruimte, aanzichten, punten en rechten',ch:'M1 ruimtefiguren en vlakke figuren · M2 aanzichten · M3 basisbegrippen',items:[
+{id:'T6',no:'Toets 6',title:'Ruimte, aanzichten, punten en rechten',ch:'M1 ruimtefiguren en vlakke figuren | M2 aanzichten | M3 basisbegrippen',items:[
 {t:'def',q:'Vul de definitie aan: <b>Een lijnstuk is …</b>',m:'een deelverzameling van een rechte die aan 2 kanten begrensd is.',kw:[['deelverzameling','deel van'],['rechte'],['2 kant','twee kant'],['begrensd']],p:1},
 {t:'def',q:'Vul de definitie aan: <b>Een halfrechte is …</b>',m:'een deelverzameling van een rechte die aan 1 kant begrensd is en aan de andere kant onbegrensd is.',kw:[['deelverzameling','deel van'],['rechte'],['1 kant','één kant','een kant'],['onbegrensd','oneindig']],p:1},
 {t:'def',q:'Vul de definitie aan: <b>De drager van een halfrechte of een lijnstuk is …</b>',m:'de rechte waar de halfrechte of het lijnstuk een deelverzameling van is.',kw:[['rechte'],['deelverzameling','deel van','ligt op','waarop']],p:1},
@@ -489,7 +489,7 @@ d) [AB] en [BA] zijn hetzelfde lijnstuk. «#juist»
 e) [AB en [BA zijn dezelfde halfrechte. «#fout»`,p:2.5,x:'e) [AB begint in A, [BA begint in B: ze lopen in tegengestelde richting.'},
 {t:'order',star:1,q:'Zet in de juiste volgorde, zodat elke verzameling een deelverzameling is van de volgende: … ⊂ … ⊂ … ⊂ …',items:['AB','α','[AB]','[AB'],a:['[AB]','[AB','AB','α'],p:1,x:'Lijnstuk ⊂ halfrechte ⊂ rechte ⊂ vlak.'}
 ]},
-{id:'T7',no:'Toets 7',title:'Rechten, hoeken en lengtes',ch:'M4 onderlinge ligging · M5 eigenschappen · M6 hoeken · M7–M8 lengtematen en afstand',items:[
+{id:'T7',no:'Toets 7',title:'Rechten, hoeken en lengtes',ch:'M4 onderlinge ligging | M5 eigenschappen | M6 hoeken | M7–M8 lengtematen en afstand',items:[
 {t:'def',q:'Vul de definitie aan: <b>Evenwijdige rechten zijn …</b>',m:'rechten die geen enkel punt gemeenschappelijk hebben of alle punten gemeenschappelijk hebben en in hetzelfde vlak liggen.',kw:[['geen enkel punt','geen punt','geen gemeenschappelijk'],['alle punten'],['zelfde vlak','eenzelfde vlak']],p:1.5},
 {t:'def',q:'Vul de definitie aan: <b>Kruisende rechten zijn …</b>',m:'rechten die geen enkel punt gemeenschappelijk hebben en in een verschillend vlak liggen.',kw:[['geen enkel punt','geen punt','geen gemeenschappelijk'],['verschillend vlak','ander vlak','verschillende vlakken','niet in hetzelfde vlak','niet in eenzelfde vlak']],p:1},
 {t:'def',q:'Vul de definitie aan: <b>Een scherpe hoek is …</b>',m:'een hoek tussen 0° en 90°.',kw:[['tussen','kleiner dan 90','minder dan 90'],['90']],p:1},
@@ -530,7 +530,7 @@ c) (*) In 25 minuten draait hij «n:150»°.`,p:2.5,x:'5 minuten = 360° : 12 = 
 d(A, b) is «o:de afstand van het punt A tot de rechte b|de lengte van het lijnstuk AB|de rechte door A en b#de afstand van het punt A tot de rechte b»
 |CD| is «o:de lengte van het lijnstuk CD|de halfrechte CD|de rechte CD#de lengte van het lijnstuk CD»`,p:1}
 ]},
-{id:'T8',final:1,no:'Eindtoets',title:'Alles herhaald: jouw valkuilen',ch:'20 vragen over alle leerstof, vooral over wat in toets 1 tot 7 nog fout ging · deel 1 zonder en deel 2 met rekenmachine',items:[
+{id:'T8',final:1,no:'Eindtoets',title:'Alles herhaald: jouw valkuilen',ch:'20 vragen over alle leerstof, vooral over wat in toets 1 tot 7 nog fout ging, deel 1 zonder en deel 2 met rekenmachine',items:[
 {t:'head',q:'Deel 1 · zonder rekenmachine'},
 {t:'def',q:'Vul de definitie aan: <b>Een geheel getal is …</b>',m:'het verschil van twee natuurlijke getallen.',kw:[['verschil'],['twee','2'],['natuurlijk']],p:1,x:'Let op: niet "0, 1, −1, 2, … zijn gehele getallen" (dat zijn voorbeelden), maar de zin van het blaadje: het verschil van twee natuurlijke getallen.'},
 {t:'fill',q:`Natuurlijke getallen en schatten.
@@ -1363,9 +1363,13 @@ const HFD=()=>[...new Set(SECTIONS.map(x=>x.h))];
 function chalE(h){if(MAXLVL>=5)return[];return dedupe(BANK().filter(e=>e.g&&!OFF.has(e.sec)&&SEC_BY[e.sec]&&SEC_BY[e.sec].h===h))}
 function buildChal(k){const h=HFD()[k];const L=chalE(h);let pick=shuf(L);while(L.length&&pick.length<5)pick=pick.concat(shuf(L));pick=pick.slice(0,Math.max(5,L.length)).slice(0,MAXLVL>=4?4:10);
   const cl=capFive(pick.map(()=>ri(MAXLVL+1,5)),MAXLVL>=4?pick.length:U5OEF,4);const items=pick.map((e,j)=>mk(e.ti,e.i,{},false,cl[j]));items.splice(Math.ceil(items.length/2),0,{t:'fun'});return{id:'uitdaging-'+k,no:'Extra uitdaging',title:h,ch:'Moeilijkere cijfers (niveau '+(MAXLVL+1)+(MAXLVL+1<5?' tot 5':'')+'). Niet verplicht en telt niet mee in je rapport',items}}
-function examUnlock(){const fin=TESTS.filter(t=>!isFinal(t));const st=fin.map(t=>{let b=null;allAtt().forEach(a=>{if(a.toets===t.id&&a.max>0){const f=a.score/a.max;if(b===null||f>b)b=f}});return{t,b,ok:b!==null&&Math.round(b*1000)>600}});return{st,ok:st.every(x=>x.ok)}}
-const examList=st=>st.map(x=>`<li>${x.ok?'✅':x.b===null?'⬜':'❌'} ${esc(x.t.no)}: ${x.b===null?'nog niet gemaakt':'beste score '+String(Math.round(x.b*1000)/10).replace('.',',')+' %'}</li>`).join('');
-function examLocked(t){const u=examUnlock();app.innerHTML=`<div class="tbar"><a class="btn" href="#">← Overzicht</a></div><h1 class="ttl">🔒 ${esc(t.no)}: ${esc(t.title)}</h1><div class="rap"><p style="margin:0 0 8px">Deze toets gaat open zodra je op <b>elke</b> andere toets <b>meer dan 60 %</b> haalde. Zo weet je zeker dat je klaar bent voor alle leerstof samen.</p><ul class="exl">${examList(u.st)}</ul><p class="cnt" style="margin:8px 0 0">Telt: je beste score per toets.</p></div>`;window.scrollTo(0,0)}
+/* score per toets = gemiddelde van de laatste 3 pogingen (afgeronde percentages) */
+function recentScore(id){const A=allAtt().filter(a=>a.toets===id&&a.max>0).sort((a,b)=>a.tijd<b.tijd?-1:1).slice(-3),L=A.map(a=>Math.round(100*a.score/a.max+1e-9));return A.length?{f:L.reduce((x,y)=>x+y,0)/L.length/100,n:A.length,list:L}:null}
+const fmtP=f=>String(Math.round(f*1000+1e-6)/10).replace('.',',');
+function scoreBar(id){const r=recentScore(id);if(!r)return'<span class="best">Nog niet gemaakt | elke keer nieuwe varianten</span><span class="bar"><i style="width:0"></i></span>';const c=stat(r.f)[0];return`<span class="best">Score: <b>${fmtP(r.f)} %</b></span><span class="best l3">${r.n===1?'1 poging':`Laatste ${r.n} pogingen`}: ${r.list.map(x=>x+' %').join(', ')}</span><span class="bar"><i class="${barCls(c)}" style="width:${Math.round(r.f*100)}%"></i></span>`}
+function examUnlock(){const fin=TESTS.filter(t=>!isFinal(t));const st=fin.map(t=>{const r=recentScore(t.id),b=r?r.f:null;return{t,b,ok:b!==null&&Math.round(b*1000)>600}});return{st,ok:st.every(x=>x.ok)}}
+const examList=st=>st.map(x=>`<li>${x.ok?'✅':x.b===null?'⬜':'❌'} ${esc(x.t.no)}: ${x.b===null?'nog niet gemaakt':'score '+fmtP(x.b)+' %'}</li>`).join('');
+function examLocked(t){const u=examUnlock();app.innerHTML=`<div class="tbar"><a class="btn" href="#">← Overzicht</a></div><h1 class="ttl">🔒 ${esc(t.no)}: ${esc(t.title)}</h1><div class="rap"><p style="margin:0 0 8px">Deze toets gaat open zodra je score op <b>elke</b> andere toets <b>meer dan 60 %</b> is. Zo weet je zeker dat je klaar bent voor alle leerstof samen.</p><ul class="exl">${examList(u.st)}</ul><p class="cnt" style="margin:8px 0 0">Telt: je score per toets, dat is het gemiddelde van je laatste 3 pogingen. Zakt die score weer onder 60 %, dan gaat deze toets opnieuw op slot.</p></div>`;window.scrollTo(0,0)}
 const finLocked=t=>isFinal(t)&&!P.arch&&!examUnlock().ok;
 function dedupe(L){const seen=new Set();return L.filter(e=>{const k=e.g||('f'+e.ti+'-'+e.i);if(seen.has(k))return false;seen.add(k);return true})}
 const OLVL={};
@@ -1405,8 +1409,8 @@ function menu(){if(!TESTS.length){app.innerHTML=`<p class="hello">${esc(PERIODS.
   const glance=allAtt().length?`<h2 class="sec">Zo sta je ervoor</h2><div class="glance"><div class="gl s"><h3>Super gekend</h3>${li(grp.s)}</div><div class="gl g"><h3>Goed gekend</h3>${li(grp.g)}</div><div class="gl m"><h3>Matig gekend</h3>${li(grp.m)}</div><div class="gl b"><h3>Onvoldoende gekend</h3>${li(grp.b)}</div></div>
   <p class="cnt">Gebaseerd op je oefentoetsen. <a href="#kennis">Bekijk je volledige rapport</a>.${OFF.size?` Geschrapte leerstof telt niet mee (${OFF.size} onderde${OFF.size===1?'el':'len'}, zie <a href="#leerstof">De te kennen leerstof</a>).`:''}</p>`:'<p class="cnt" style="margin:0 0 6px">Na je eerste toets zie je hier wat je al goed kent en wat je nog moet oefenen.</p>';
   app.innerHTML=`<p class="hello">${esc(hi)}</p>${glance}
-  ${P.arch?`<p class="cnt" style="margin-top:6px">${esc(P.info||'')}</p>`:''}<h2 class="sec">Toetsen zoals in de klas</h2><div class="menu">${TESTS.map((t,i)=>finLocked(t)?`<a class="tc final locked" href="#toets${i+1}"><span class="no">🔒 ${esc(t.no)}</span><h2>${esc(t.title)}</h2><span class="ch">Gaat open als je op elke andere toets meer dan 60 % haalt.</span><ul class="exl">${examList(examUnlock().st)}</ul></a>`:card('toets'+(i+1),t.no,t.title,t.ch,bestBar(best[t.id]),isFinal(t)?'final':'')).join('')}${card('werkpunten','Op maat','Werkpuntentoets','Eerst wat onvoldoende of matig gekend is, aangevuld met wat goed gekend is.',bestBar(best.werkpunten),'hot')}</div>
-  ${(()=>{const hs=HFD().map((h,k)=>[h,k,chalE(h).length]).filter(x=>x[2]);return hs.length?`<h2 class="sec">Extra uitdaging</h2><p class="cnt" style="margin:0 0 8px">Zin in iets moeilijkers? Hier oefen je dezelfde leerstof op niveau ${MAXLVL+1}${MAXLVL+1<5?' tot 5':''}, met moeilijkere cijfers. Niet verplicht, en het telt niet mee in je rapport.</p><div class="menu">${hs.map(([h,k,n])=>card('uitdaging-'+k,'💪 Extra uitdaging',h,n+(n===1?' vraagsoort':' vraagsoorten')+' op een hoger niveau',bestBar(best['uitdaging-'+k]))).join('')}</div>`:''})()}
+  ${P.arch?`<p class="cnt" style="margin-top:6px">${esc(P.info||'')}</p>`:''}<h2 class="sec">Toetsen zoals in de klas</h2><div class="menu">${TESTS.map((t,i)=>finLocked(t)?`<a class="tc final locked" href="#toets${i+1}"><span class="no">🔒 ${esc(t.no)}</span><h2>${esc(t.title)}</h2><span class="ch">Gaat open als je score op elke andere toets meer dan 60 % is.</span><ul class="exl">${examList(examUnlock().st)}</ul></a>`:card('toets'+(i+1),t.no,t.title,t.ch,scoreBar(t.id),isFinal(t)?'final':'')).join('')}${card('werkpunten','Op maat','Werkpuntentoets','Eerst wat onvoldoende of matig gekend is, aangevuld met wat goed gekend is.',scoreBar('werkpunten'),'hot')}</div>
+  ${(()=>{const hs=HFD().map((h,k)=>[h,k,chalE(h).length]).filter(x=>x[2]);return hs.length?`<h2 class="sec">Extra uitdaging</h2><p class="cnt" style="margin:0 0 8px">Zin in iets moeilijkers? Hier oefen je dezelfde leerstof op niveau ${MAXLVL+1}${MAXLVL+1<5?' tot 5':''}, met moeilijkere cijfers. Niet verplicht, en het telt niet mee in je rapport.</p><div class="menu">${hs.map(([h,k,n])=>card('uitdaging-'+k,'💪 Extra uitdaging',h,n+(n===1?' vraagsoort':' vraagsoorten')+' op een hoger niveau',scoreBar('uitdaging-'+k))).join('')}</div>`:''})()}
   <h2 class="sec">Oefenen per onderdeel</h2><div class="menu">${SECTIONS.map(x=>card('oefen-'+x.id,x.h+' | '+x.id.replace(/[abc]$/,''),x.t,x.ref,mBar(x.id),OFF.has(x.id)?'off':'')).join('')}</div>
   <p class="tips">Tips: lees elke vraag rustig. Breuken typ je als 3/4. Een verzameling typ je als {1, 2, 3} en een oneindige als {0, 7, 14, …}. Onderaan verschijnen knoppen met symbolen zodra je in een vakje klikt. Klik na elke vraag op Controleer, of dien alles in één keer in. Elke keer dat je een toets start, krijg je nieuwe varianten van de rekenvragen; de definities blijven dezelfde. Bij oefenen kies je zelf het niveau (1 = eenvoudige cijfers, 5 = moeilijkste). Een toets gaat van niveau 2 tot 5 en het examen van 3 tot 5, altijd met alle leerstof. Moet je iets niet kennen? Zet bij die vraag de schakelaar "Moet ik niet kennen" aan, of kies op voorhand bij <a href="#leerstof">De te kennen leerstof</a>. Je resultaten worden bewaard en komen in je <a href="#kennis">Rapport</a> en bij <a href="#oefeningen">Reeds gemaakte oefeningen</a>. De uitgewerkte oplossingen van de herhalingsbundels van je leerkracht vind je bij <a href="#oplossingen">Oplossingen herhalingsbundels</a>.</p>`;
   window.scrollTo(0,0)}
@@ -1717,11 +1721,11 @@ function tabOef(){const L=allAtt().filter(a=>typeof a.toets==='string'&&a.toets.
   return bigTot(tot,'Totaal oefeningen',[['Onderdelen geoefend',`${done.length} van ${act.length}`],['Oefenreeksen gemaakt',String(L.length)]],'Nog niet geoefend')+
     `<p class="cnt" style="margin:6px 0 12px">Totaal = het gemiddelde van je geoefende onderdelen, telkens over de laatste 12 vragen uit je oefenreeksen per onderdeel.</p><div class="rpan">${pan}</div>`+fbBox(moodOf(tot),lines,btns)}
 
-function tabToets(){const AA=allAtt(),rows=TESTS.filter(t=>!isFinal(t)).map(t=>{const A=AA.filter(a=>a.toets===t.id).sort(byTime);return{t,A,last:A.length?rPct(A[A.length-1]):null}});
-  const made=rows.filter(r=>r.last!=null),tot=made.length?ravg(made.map(r=>r.last)):null,best=made.slice().sort((a,b)=>b.last-a.last);
+function tabToets(){const AA=allAtt(),rows=TESTS.filter(t=>!isFinal(t)).map(t=>{const A=AA.filter(a=>a.toets===t.id).sort(byTime),sc=recentScore(t.id);return{t,A,last:A.length?rPct(A[A.length-1]):null,sc:sc?sc.f:null}});
+  const made=rows.filter(r=>r.sc!=null),tot=made.length?ravg(made.map(r=>r.sc)):null,best=made.slice().sort((a,b)=>b.sc-a.sc);
   const W=AA.filter(a=>a.toets==='werkpunten').sort(byTime);
-  const panel=(title,A,note)=>{const l=A.length?rPct(A[A.length-1]):null;return`<div class="rp"><h3>${esc(title)}</h3><p class="rs">${l==null?'nog niet gemaakt':`laatste ${rpc(l)} % ${pillOf(l)}`}<br>${A.length} poging${A.length===1?'':'en'}${note?' | '+note:''}</p>${spark(A.map(a=>({f:rPct(a),t:a.tijd})),title)}</div>`};
-  let pan=rows.map(r=>panel(r.t.no+': '+r.t.title,r.A,'')).join('');if(W.length)pan+=panel('Werkpuntentoets',W,'telt niet mee in het totaal');
+  const panel=(title,A,note,id)=>{const l=A.length?rPct(A[A.length-1]):null,r=recentScore(id);return`<div class="rp"><h3>${esc(title)}</h3><p class="rs">${l==null?'nog niet gemaakt':`score ${fmtP(r.f)} % ${pillOf(r.f)}<br>laatste poging ${rpc(l)} %`}<br>${A.length} poging${A.length===1?'':'en'}${note?' | '+note:''}</p>${spark(A.map(a=>({f:rPct(a),t:a.tijd})),title)}</div>`};
+  let pan=rows.map(r=>panel(r.t.no+': '+r.t.title,r.A,'',r.t.id)).join('');if(W.length)pan+=panel('Werkpuntentoets',W,'telt niet mee in het totaal','werkpunten');
   const lines=[],btns=[],F=finT();
   if(!rows.length)lines.push('In deze periode zijn er nog geen toetsen.');
   else if(!made.length){lines.push(`Je hebt nog geen toetsen gemaakt. Begin met ${esc(rows[0].t.no)}: dan zie je meteen waar je staat.`);btns.push([tHref(rows[0].t),'Maak '+rows[0].t.no.toLowerCase()])}
@@ -1729,20 +1733,20 @@ function tabToets(){const AA=allAtt(),rows=TESTS.filter(t=>!isFinal(t)).map(t=>{
     const prog=rows.filter(r=>r.A.length>=2).map(r=>({r,a:rpc(rPct(r.A[0])),b:rpc(r.last)})).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
     if(prog.length&&prog[0].b-prog[0].a>=5)lines.push(`Bij ${esc(prog[0].r.t.no)} ging je van ${prog[0].a} % naar ${prog[0].b} %. Mooi zo, dat is echte vooruitgang!`);
     rows.filter(r=>r.A.length>=2).forEach(r=>{const p=rpc(rPct(r.A[r.A.length-2])),l=rpc(r.last);if(p-l>=10)lines.push(`Je laatste poging van ${esc(r.t.no)} ging minder goed (${p} % → ${l} %). Bekijk je fouten en probeer opnieuw met nieuwe varianten.`)});
-    if(best.length>=2&&rpc(best[0].last)-rpc(best[best.length-1].last)>=5)lines.push(`${esc(best[0].t.no)} is je sterkste toets (${rpc(best[0].last)} %). ${esc(best[best.length-1].t.no)} (${rpc(best[best.length-1].last)} %) vraagt nog de meeste aandacht.`);
-    const todo=rows.filter(r=>r.last==null);if(todo.length){lines.push(`Nog niet gemaakt: ${tNames(todo.map(r=>esc(r.t.no)))}.`);todo.slice(0,2).forEach(r=>btns.push([tHref(r.t),'Maak '+r.t.no.toLowerCase()]))}
-    if(F&&!P.arch){const u=examUnlock();if(u.ok)lines.push('Op elke toets haalde je al meer dan 60 %: het examen staat voor je open!');else{const nok=u.st.filter(x=>x.b!==null&&!x.ok).map(x=>esc(x.t.no));if(nok.length)lines.push(`Voor het examen moet je op elke toets meer dan 60 % halen. Nog niet gelukt bij ${tNames(nok)}.`)}}
-    const zw=made.filter(r=>rpc(r.last)<80).sort((a,b)=>a.last-b.last);if(zw.length)btns.push([tHref(zw[0].t),zw[0].t.no+' opnieuw']);
+    if(best.length>=2&&rpc(best[0].sc)-rpc(best[best.length-1].sc)>=5)lines.push(`${esc(best[0].t.no)} is je sterkste toets (score ${fmtP(best[0].sc)} %). ${esc(best[best.length-1].t.no)} (score ${fmtP(best[best.length-1].sc)} %) vraagt nog de meeste aandacht.`);
+    const todo=rows.filter(r=>r.sc==null);if(todo.length){lines.push(`Nog niet gemaakt: ${tNames(todo.map(r=>esc(r.t.no)))}.`);todo.slice(0,2).forEach(r=>btns.push([tHref(r.t),'Maak '+r.t.no.toLowerCase()]))}
+    if(F&&!P.arch){const u=examUnlock();if(u.ok)lines.push('Je score is op elke toets meer dan 60 %: het examen staat voor je open!');else{const nok=u.st.filter(x=>x.b!==null&&!x.ok).map(x=>esc(x.t.no));if(nok.length)lines.push(`Voor het examen moet je score op elke toets meer dan 60 % zijn. Nog niet gelukt bij ${tNames(nok)}.`)}}
+    const zw=made.filter(r=>rpc(r.sc)<80).sort((a,b)=>a.sc-b.sc);if(zw.length)btns.push([tHref(zw[0].t),zw[0].t.no+' opnieuw']);
     if(Object.values(mastery()).some(m=>m&&notGood(m.f)))btns.push(['werkpunten','Start een werkpuntentoets'])}
-  return bigTot(tot,'Totaal toetsen',[['Toetsen gemaakt',`${made.length} van ${rows.length}`],['Sterkste toets',best.length?`${esc(best[0].t.no)}: ${rpc(best[0].last)} %`:'–']])+
-    `<p class="cnt" style="margin:6px 0 12px">Totaal = het gemiddelde van je laatste score per toets. De werkpuntentoets telt niet mee.</p><div class="rpan">${pan}</div>`+fbBox(moodOf(tot),lines,btns)}
+  return bigTot(tot,'Totaal toetsen',[['Toetsen gemaakt',`${made.length} van ${rows.length}`],['Sterkste toets',best.length?`${esc(best[0].t.no)}: ${fmtP(best[0].sc)} %`:'–']])+
+    `<p class="cnt" style="margin:6px 0 12px">Je score per toets = het gemiddelde van je laatste 3 pogingen. Totaal = het gemiddelde van die scores; de werkpuntentoets telt niet mee.</p><div class="rpan">${pan}</div>`+fbBox(moodOf(tot),lines,btns)}
 
 function tabExam(){const F=finT();if(!F)return`<div class="rap"><p style="margin:0">In deze periode is er (nog) geen examen.</p></div>`;
   const A=allAtt().filter(a=>a.toets===F.id).sort(byTime),locked=finLocked(F),u=examUnlock(),last=A.length?rPct(A[A.length-1]):null,best=A.length?Math.max(...A.map(rPct)):null,nq=F.items.filter(q=>q.p).length;
   const lines=[],btns=[];let hs='';
   if(!A.length){if(!locked){lines.push(`Je ${esc(F.no.toLowerCase())} staat klaar! Het telt ${nq} vragen over alle leerstof, op ${lvTxt(lvRange('exam'))}, met elke keer nieuwe varianten.`);btns.push([tHref(F),'Start '+F.no.toLowerCase()])}
-    else{const ok=u.st.filter(x=>x.ok).length;lines.push(`Het examen gaat open zodra je op elke toets meer dan 60 % haalde. Dat lukte al bij ${ok} van de ${u.st.length} toetsen.`);
-      const nok=u.st.filter(x=>!x.ok);lines.push(nok.every(x=>x.b===null)?`Je hebt nog geen toetsen gemaakt. Begin met ${esc(u.st[0].t.no)}.`:`Nog te doen: ${tNames(nok.map(x=>esc(x.t.no)+(x.b===null?' (nog niet gemaakt)':` (beste ${rpc(x.b)} %)`)))}.`);nok.slice(0,2).forEach(x=>btns.push([tHref(x.t),x.t.no]))}}
+    else{const ok=u.st.filter(x=>x.ok).length;lines.push(`Het examen gaat open zodra je score op elke toets meer dan 60 % is. Dat lukte al bij ${ok} van de ${u.st.length} toetsen.`);
+      const nok=u.st.filter(x=>!x.ok);lines.push(nok.every(x=>x.b===null)?`Je hebt nog geen toetsen gemaakt. Begin met ${esc(u.st[0].t.no)}.`:`Nog te doen: ${tNames(nok.map(x=>esc(x.t.no)+(x.b===null?' (nog niet gemaakt)':` (score ${fmtP(x.b)} %)`)))}.`);nok.slice(0,2).forEach(x=>btns.push([tHref(x.t),x.t.no]))}}
   else{const hf={};(A[A.length-1].items||[]).forEach(i=>{if(!i.sec||OFF.has(i.sec)||!SEC_BY[i.sec])return;const h=SEC_BY[i.sec].h,o=hf[h]=hf[h]||{s:0,p:0};o.s+=i.s;o.p+=i.p});
     const H=HFD().filter(h=>hf[h]&&hf[h].p>0);
     hs=`<div class="rap" style="margin-top:14px"><h3 class="hand" style="font-size:24px;margin:0 0 4px">Per hoofdstuk in je laatste ${esc(F.no.toLowerCase())}</h3>${H.map(h=>{const f=hf[h].s/hf[h].p,s=stat(f);return`<div class="rrow"><span class="n">${esc(h)}</span><span class="s">${fmt(hf[h].s)} / ${fmt(hf[h].p)}</span><span class="bar"><i class="${barCls(s[0])}" style="width:${rpc(f)}%"></i></span><span class="pill ${s[0]}">${s[1]}</span></div>`}).join('')}</div>`;
@@ -1804,7 +1808,7 @@ function balk(){let d=document.getElementById('gbalk');if(!ONLINE||!SYNC.token){
     document.body.prepend(d);$('.gb-af',d).onclick=logout;$('.gb-st',d).onclick=()=>{const b=$('.gb-st',d);if(b.classList.contains('fout')||b.classList.contains('sure'))syncNow()}}
   d.className=SYNC.ro?'kijk':'';$('.gb-av',d).textContent=(SYNC.naam||'?')[0].toUpperCase();$('.gb-t b',d).textContent=Hn(SYNC.naam);
   const L=SYNC.leerlingen.length?SYNC.leerlingen:[SYNC.leerling],sp=$('.gb-t span',d);
-  if(SYNC.ro){sp.innerHTML=`Meekijker | kijkt mee bij ${L.length>1?`<select id="gb-l" aria-label="Kies bij wie je meekijkt">${L.map(l=>`<option value="${esc(l)}"${l===SYNC.leerling?' selected':''}>${esc(Hn(l))}</option>`).join('')}</select>`:`<b>${esc(Hn(SYNC.leerling))}</b>`} | je kunt niveau en leerstof aanpassen`;
+  if(SYNC.ro){sp.innerHTML=`Meekijker | kijkt mee bij ${L.length>1?`<select id="gb-l" aria-label="Kies bij wie je meekijkt">${L.map(l=>`<option value="${esc(l)}"${l===SYNC.leerling?' selected':''}>${esc(Hn(l))}</option>`).join('')}</select>`:`<b>${esc(Hn(SYNC.leerling))}</b>`} | leerstof en niveau pas je aan via het tandwiel`;
     const sel=$('#gb-l',d);if(sel)sel.onchange=e=>{SYNC.leerling=e.target.value;saveMeta();usePeriod(P.id);CUR=null;route();syncPull()}}
   else{const n=ATT.filter(a=>a.src!=='vast').length;sp.textContent=`Aangemeld als ${SYNC.naam} | ${vakNaam(P.vak)} | ${n} toets${n===1?'':'en'} in deze periode`}
   return d}
